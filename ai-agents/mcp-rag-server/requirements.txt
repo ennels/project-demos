@@ -1,0 +1,8 @@
+# MCP server with web search, PDF ingestion, and retrieval tools on ChromaDB
+# Install: pip install -r requirements.txt   (or with uv: uv sync)
+mcp>=2.2,<3
+ddgs>=9.16
+chromadb==1.5.9
+pypdf>=5.9
+requests>=2.32
+tokenizers<1.0

@@ -1,0 +1,19 @@
+[project]
+name = "transfer-learning-onnx"
+version = "0.1.0"
+description = "ResNet-18 transfer learning on Animals-10, exported to ONNX and run in OpenCV 5"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.5",
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
+    "opencv-python>=5.0.0.93",
+    "pillow>=13.0.0",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]

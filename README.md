@@ -1,6 +1,6 @@
 # project-demos
 
-Python labs from my AI & Cloud Computing AAS at the College of Western Idaho. Most of it comes from AICC 210 (Machine Learning). There's also a data mining project from AICC 170 and assignments from AICC 120 (Python for Data Analysis). Each folder has its own code, data, plots, and dependency list, so every lab runs by itself and you only install what that lab uses.
+Python labs from my AI & Cloud Computing AAS at the College of Western Idaho. Most of it comes from AICC 210 (Machine Learning). There's also a data mining project from AICC 170 and assignments from AICC 120 (Python for Data Analysis). Fall 2026 added agent and RAG projects from AICC 230 and a computer vision lab from AICC 250. Each folder has its own code, data, plots, and dependency list, so every lab runs by itself and you only install what that lab uses.
 
 ```
 cd "machine-learning/SVM"
@@ -8,9 +8,25 @@ pip install -r requirements.txt
 python "SVM Lab (Wisconsin Breast Cancer).py"
 ```
 
-With [uv](https://docs.astral.sh/uv/), `uv run "SVM Lab (Wisconsin Breast Cancer).py"` builds the lab's environment and runs it in one step. The AICC 120 assignments only use the standard library, so they need no installs.
+With [uv](https://docs.astral.sh/uv/), `uv run "SVM Lab (Wisconsin Breast Cancer).py"` builds the lab's environment and runs it in one step. The AICC 120 assignments only use the standard library, so they need no installs. The AICC 230 projects also need [Ollama](https://ollama.com), and the research agent needs MariaDB. Their READMEs have the steps.
+
+## AI Agents & RAG (AICC 230)
+
+### [Local Research Agent](ai-agents/local-research-agent)
+My course final. A command-line agent that answers questions about a set of PDFs, with everything running on my own machine. `qwen2.5` in Ollama calls a `semantic_search` tool on my MCP server, which runs a nearest-neighbor query on a MariaDB `VECTOR(768)` index. The loop stops after 6 rounds, and the prompt tells the model to say so when the documents don't hold the answer.
+
+### [MCP RAG Server](ai-agents/mcp-rag-server)
+An MCP server with three tools: a web search with a PDF-only mode, a PDF ingester, and a retrieval query on ChromaDB. The client finds three PDFs for a question, stores them, pulls the five closest chunks, and has a local model answer with numbered citations. It builds on the web-search server from the lab before it.
+
+## Computer Vision (AICC 250)
+
+### [Transfer Learning to ONNX: Animals-10](computer-vision/transfer-learning-onnx)
+I fine-tuned ResNet-18 on Animals-10 for 3 epochs and got 96.9% test accuracy. Then I exported the model to ONNX and ran it in OpenCV 5 without PyTorch, where it got 16 of 16 cat and dog photos right. The README also shows my first run, which got 0 of 16 because my label list was in the wrong order.
 
 ## Machine Learning (AICC 210)
+
+### [Bike Sharing: Wide & Deep Networks](machine-learning/Bike%20Sharing)
+Wide & Deep networks on the UCI Bike Sharing data, ported from a classifier my instructor gave us. On 731 daily rows the deep part alone did better (R² 0.916 vs. 0.901). On 17,379 hourly rows Wide & Deep reached R² 0.936, level with gradient-boosted trees at 0.937.
 
 ### [SVM: Wisconsin Breast Cancer](machine-learning/SVM)
 Predicts whether a tumor is malignant or benign. It uses the two features most correlated with the diagnosis, worst concave points and worst perimeter. I trained a linear SVM and an RBF SVM on a stratified 80/20 split and plotted both decision boundaries. Linear got 95.6% accuracy and RBF got 96.5%, with 0.95 recall on malignant cases.
@@ -46,4 +62,4 @@ Answered seven questions about weather station data. Each one gets its own SQL q
 - [A08: Classes](data-analysis/Project%20Submissions/A08_Classes). Employee and Manager classes that use inheritance, plus test scripts.
 - [Misc Scripts](data-analysis/Misc%20Scripts). Basics like lists, dicts, and conditionals. Also a quiz appeal I wrote as runnable Python, which got me full credit.
 
-I add new labs every semester. The latest is the SVM lab from Fall 2026.
+I add new labs every semester. The latest are the AICC 230 and AICC 250 projects from Fall 2026.

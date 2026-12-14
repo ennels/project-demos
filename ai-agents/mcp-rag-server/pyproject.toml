@@ -1,0 +1,17 @@
+[project]
+name = "mcp-rag-server"
+version = "0.1.0"
+description = "MCP server with web search, PDF ingestion, and retrieval tools on ChromaDB"
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb==1.5.9",
+    "ddgs>=9.16",
+    "mcp>=2.2,<3",
+    "pypdf>=5.9",
+    "requests>=2.32",
+    "tokenizers<1.0",
+]
+
+# Installed by `uv sync` but left out of `uv export --no-dev` (lets VS Code run notebooks)
+[dependency-groups]
+dev = ["ipykernel"]
