@@ -8,4 +8,8 @@ venv/
 *.ckpt
 *.pt
 *.h5
+*.onnx
 data/
+raw-img/
+rag_db/
+ai-agents/local-research-agent/ingest_docs/*.pdf

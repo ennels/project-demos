@@ -1,0 +1,17 @@
+[project]
+name = "local-research-agent"
+version = "0.1.0"
+description = "Local research agent: Ollama tool calling, a custom MCP server, and MariaDB vector search"
+requires-python = ">=3.13"
+dependencies = [
+    "mcp==1.30.0",
+    "numpy==2.4.2",
+    "ollama==0.6.2",
+    "pymysql==1.1.3",
+    "pypdf==6.18.1",
+    "python-dotenv==1.2.3",
+]
+
+# Installed by `uv sync` but left out of `uv export --no-dev` (lets VS Code run notebooks)
+[dependency-groups]
+dev = ["ipykernel"]
